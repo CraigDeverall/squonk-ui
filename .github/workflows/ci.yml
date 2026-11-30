@@ -158,11 +158,18 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
+      # package.json keeps the 0.0.0-development placeholder; the site shows
+      # the version of the newest release, which is the newest tag (the
+      # release job above has just made it, if there was one).
+      - name: Stamp the released version
+        run: |
+          version="$(git describe --tags --abbrev=0 | sed 's/^v//')"
+          npm pkg set version="$version"
+          echo "RELEASE_VERSION=$version" >> "$GITHUB_ENV"
       - run: npm run build-storybook
       - name: Theme devtools extension download
         run: |
-          # The release that just ran (if any) is the newest tag.
-          export EXTENSION_VERSION="$(git describe --tags --abbrev=0 2>/dev/null | sed 's/^v//')"
+          export EXTENSION_VERSION="$RELEASE_VERSION"
           npm run package -w @squonkstack/ui-devtools
           mkdir -p storybook-static/downloads
           cp -R packages/ui-devtools/package/. storybook-static/downloads/
