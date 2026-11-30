@@ -166,8 +166,8 @@ Client directives preserve framework boundaries. The packed App Router fixture i
 The steps above are for *consuming* `@squonkstack/ui`. To work on the library itself, clone the repository and install dependencies:
 
 ```bash
-git clone https://github.com/CraigDeverall/squonk-ui.git
-cd squonk-ui
+git clone https://github.com/squonkstack/ui.git
+cd ui
 nvm use
 npm ci
 ```
@@ -213,7 +213,7 @@ Here are the available npm scripts:
 ## Folder Structure
 
 ```plaintext
-squonk-ui/
+ui/
 ├── dist/               # Compiled output (generated after build)
 ├── src/                # Source code for components
 ├── .storybook/         # Storybook configuration
@@ -316,7 +316,7 @@ On `main` the `release` job then runs semantic-release, and the Storybook site i
 
 Open a pull request for code changes, or an issue for ideas and bugs. CI runs component tests, lint, typecheck, build and the design catalog check. All commits are **Conventional Commits** (enforced by commitlint), and a maintainer approves every merge. See [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
-Downstream projects consume versioned packages. Conventional Commits, the release notes on [GitHub Releases](https://github.com/CraigDeverall/squonk-ui/releases) and `BREAKING CHANGE` migration notes tell them what changed.
+Downstream projects consume versioned packages. Conventional Commits, the release notes on [GitHub Releases](https://github.com/squonkstack/ui/releases) and `BREAKING CHANGE` migration notes tell them what changed.
 
 **Read more:**
 

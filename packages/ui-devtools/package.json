@@ -16,10 +16,10 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/CraigDeverall/squonk-ui.git",
+    "url": "git+https://github.com/squonkstack/ui.git",
     "directory": "packages/ui-devtools"
   },
   "bugs": {
-    "url": "https://github.com/CraigDeverall/squonk-ui/issues"
+    "url": "https://github.com/squonkstack/ui/issues"
   }
 }

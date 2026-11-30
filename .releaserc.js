@@ -5,7 +5,7 @@
 // package.json keeps the 0.0.0-development placeholder.
 export default {
   branches: ["main"],
-  repositoryUrl: "https://github.com/CraigDeverall/squonk-ui.git",
+  repositoryUrl: "https://github.com/squonkstack/ui.git",
   plugins: [
     "@semantic-release/commit-analyzer",
     "@semantic-release/release-notes-generator",
