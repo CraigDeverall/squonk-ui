@@ -1,0 +1,32 @@
+name: Feature request
+description: A new component, prop, pattern or token, or a change to an existing one.
+labels: ["enhancement", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Check the [component catalog](https://github.com/squonkstack/ui/blob/main/COMPONENT_LIST.md) and the [design guides](https://ui.squonkstack.io/) first: the library may already cover it under another name. For an idea that's still taking shape, a [discussion](https://github.com/squonkstack/ui/discussions) is a good place to start.
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What are you building, and what can't you do today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What you'd like
+      description: The API or behaviour you have in mind. Links to how other libraries do it help.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: What you do today instead
+  - type: checkboxes
+    id: contribute
+    attributes:
+      label: Contributing
+      options:
+        - label: I'd like to open a pull request for this.
