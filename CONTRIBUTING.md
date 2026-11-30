@@ -14,6 +14,43 @@ maintainer approves every merge.
 If you use a coding assistant, point it at the repository skills in
 [`.claude/skills/`](.claude/skills/README.md).
 
+Everyone taking part is expected to follow the
+[Code of Conduct](CODE_OF_CONDUCT.md). Questions go to
+[Discussions](https://github.com/squonkstack/ui/discussions); security problems
+are reported privately (see [SECURITY.md](SECURITY.md)).
+
+## Setting up
+
+You need Node at the version in [`.nvmrc`](.nvmrc) and, for the component
+tests, Docker Desktop: snapshots are taken in a Playwright container so font
+rendering matches CI.
+
+```bash
+git clone https://github.com/squonkstack/ui.git
+cd ui
+nvm use
+npm ci
+npm run dev      # Storybook on http://localhost:6006
+```
+
+| Script                                                | What it does                                                         |
+| ----------------------------------------------------- | -------------------------------------------------------------------- |
+| `npm run dev`                                         | Storybook development server                                         |
+| `npm run build`                                       | Builds the library into `dist/`                                      |
+| `npm run build-storybook`                             | Builds the documentation site                                        |
+| `npm run lint`, `npm run typecheck`                   | ESLint and TypeScript                                                |
+| `npm run test:unit`                                   | Vitest unit tests for the theme and utilities                        |
+| `npm test`                                            | Playwright component, accessibility and visual tests, in Docker      |
+| `npm run test:package`                                | Packs the library and checks it in consumer fixtures (after a build) |
+| `npm run catalog:generate`, `npm run tokens:generate` | Regenerate the component catalog and `tokens.css`                    |
+
+Components live in `src/components/`, the theme in `src/theme/`, the MCP server
+and setup command in `packages/ui-mcp/`, and the theme devtools extension in
+`packages/ui-devtools/`. `public/brand/` holds the Squonk logos;
+`public/squonk-ui*.svg` are the SquonkUI lockups in the Storybook sidebar, and
+`public/og.png` is the link preview card (`node scripts/generate-og-image.mjs`
+renders it again).
+
 ## Before you open a pull request
 
 Run the same checks CI runs:
@@ -61,8 +98,8 @@ with `!` and describe the migration in the commit body.
 
 ## Merging
 
-Open a pull request against `main`; nobody pushes to `main` directly. Merge it
-when its checks pass and a maintainer has approved it. CI runs lint, typecheck,
+Open a pull request against `main`; a ruleset blocks direct pushes. A pull
+request merges when its required checks pass and a maintainer has approved it. CI runs lint, typecheck,
 commitlint, the exports, catalog and token checks, the unit, script, ui-mcp and
 devtools tests, the build and packed-package check, the Playwright component
 tests and the Storybook build. Merges are merge commits, so every commit on the
@@ -78,3 +115,7 @@ to `main`. So:
 
 - Leave `0.0.0-development` as the `version` in both `package.json` files.
 - Don't add to `CHANGELOG.md`; release notes live on GitHub Releases.
+
+Maintainers can preview the next version with `npx semantic-release --dry-run`.
+It skips publishing but contacts the remotes, so run it only with release
+credentials.

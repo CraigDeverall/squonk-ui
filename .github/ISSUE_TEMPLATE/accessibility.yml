@@ -1,0 +1,40 @@
+name: Accessibility barrier
+description: Something can't be used, or is hard to use, with a keyboard, screen reader, zoom, contrast or motion settings.
+labels: ["accessibility", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Accessibility problems are treated as bugs. Thank you for reporting one.
+  - type: input
+    id: component
+    attributes:
+      label: Component or page
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: "@squonkstack/ui version"
+      placeholder: "1.0.1"
+    validations:
+      required: true
+  - type: textarea
+    id: barrier
+    attributes:
+      label: The barrier
+      description: What you tried to do, what happened, and what you expected.
+    validations:
+      required: true
+  - type: textarea
+    id: assistive-technology
+    attributes:
+      label: Assistive technology and settings
+      placeholder: "VoiceOver on iOS 26 / NVDA 2025.3 with Firefox / keyboard only / 200% zoom / forced colours …"
+    validations:
+      required: true
+  - type: input
+    id: wcag
+    attributes:
+      label: WCAG success criterion (if you know it)
+      placeholder: "2.4.7 Focus Visible"

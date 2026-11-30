@@ -1,0 +1,54 @@
+name: Bug report
+description: A component, the theme, the setup command or the MCP server doesn't work as documented.
+labels: ["bug", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report this. For a security problem, don't open an issue: see [SECURITY.md](https://github.com/squonkstack/ui/blob/main/SECURITY.md).
+  - type: dropdown
+    id: package
+    attributes:
+      label: Package
+      options:
+        - "@squonkstack/ui"
+        - "@squonkstack/ui-mcp (MCP server or setup)"
+        - Documentation site
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Run `npm ls @squonkstack/ui @squonkstack/ui-mcp`.
+      placeholder: "1.0.1"
+    validations:
+      required: true
+  - type: input
+    id: component
+    attributes:
+      label: Component or page
+      placeholder: "TextField, the dark theme, npx @squonkstack/ui …"
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened, and what you expected
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps or a minimal reproduction
+      description: A StackBlitz/CodeSandbox link or a short code sample is the fastest way to a fix.
+      render: tsx
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Browser and OS, React version, framework (Vite, Next.js …), and for the MCP server, the coding agent.
+      placeholder: |
+        Chrome 142 on macOS 26, React 19.2, Next.js 16
+    validations:
+      required: true
