@@ -125,7 +125,7 @@ jobs:
       contents: write # tags and GitHub Releases
       issues: write # comments on issues a release fixes
       pull-requests: write # comments on pull requests a release includes
-      id-token: write # npm provenance
+      id-token: write # npm trusted publishing (OIDC) and provenance
     steps:
       - uses: actions/checkout@v5
         with:
@@ -141,7 +141,6 @@ jobs:
       - run: npx semantic-release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
 
   docs:
     name: Build documentation site
