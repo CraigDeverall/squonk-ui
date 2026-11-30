@@ -136,8 +136,8 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
-      - run: npm run build
-      - run: npm run build -w @squonkstack/ui-mcp
+      # semantic-release builds both packages itself (see .releaserc.js), after
+      # writing the release version into their package.json files.
       - run: npx semantic-release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
