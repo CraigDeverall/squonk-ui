@@ -13,7 +13,7 @@ export const MCP_PACKAGE = "@squonkstack/ui-mcp";
 
 export const HELP = `Usage: npx @squonkstack/ui [options]
 
-Sets up @squonkstack/ui in the app in this folder: the registry, the package and
+Sets up @squonkstack/ui in the app in this folder: the package and
 the agent instructions in AGENTS.md. It first asks whether to also set up the
 MCP server for coding agents (${MCP_PACKAGE}), then runs \`npx ${MCP_PACKAGE} init\`
 at the same version, which asks before each step.

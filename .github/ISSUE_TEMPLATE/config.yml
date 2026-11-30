@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Question or idea
+    url: https://github.com/squonkstack/ui/discussions
+    about: Ask how to do something, or talk an idea through, in Discussions.
+  - name: Documentation
+    url: https://ui.squonkstack.io/
+    about: Components, design guides and patterns, with live examples.
+  - name: Security vulnerability
+    url: https://github.com/squonkstack/ui/security/advisories/new
+    about: Report it privately. Please don't open a public issue.

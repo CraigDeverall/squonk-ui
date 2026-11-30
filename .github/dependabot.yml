@@ -1,0 +1,51 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: chore(deps)
+      prefix-development: chore(deps-dev)
+    labels: [dependencies]
+    ignore:
+      # React moves by hand: the peer range and the tested baseline change together.
+      - dependency-name: react
+      - dependency-name: react-dom
+      - dependency-name: "@types/react"
+      - dependency-name: "@types/react-dom"
+      # Playwright is pinned to the component-test Docker image tag; bump both by hand.
+      - dependency-name: playwright
+      - dependency-name: "@playwright/*"
+    groups:
+      storybook:
+        patterns: ["storybook", "@storybook/*"]
+      react-aria:
+        patterns:
+          [
+            "react-aria*",
+            "@react-aria/*",
+            "@react-stately/*",
+            "@internationalized/*",
+          ]
+      tanstack:
+        patterns: ["@tanstack/*"]
+      lint-and-format:
+        patterns: ["eslint*", "@eslint/*", "typescript-eslint", "prettier*"]
+      dev-minor-and-patch:
+        dependency-type: development
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    commit-message:
+      prefix: ci
+    labels: [dependencies]
+    groups:
+      actions:
+        patterns: ["*"]

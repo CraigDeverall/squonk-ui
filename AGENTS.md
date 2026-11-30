@@ -32,7 +32,7 @@ agents changing the library. Agents building apps with it read
   publishes `@squonkstack/ui` and `@squonkstack/ui-mcp` together at one version to npm,
   tags it and creates a GitHub Release; it commits nothing to `main`. Leave
   `0.0.0-development` in `package.json` and don't add to `CHANGELOG.md`.
-- The repository is GitHub `CraigDeverall/squonk-ui`. Never push to `main`: open
+- The repository is GitHub `squonkstack/ui`. Never push to `main`: open
   a pull request and merge it (a merge commit) only after its checks pass. Every
   commit on the branch lands as is, so each needs the right type.
 - `npm test` runs the Playwright component tests in Docker. Only one project
