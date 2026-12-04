@@ -52,15 +52,23 @@ function detectPackageManager(root: string): PackageManager {
   return "npm";
 }
 
-function detectAgents(root: string): Agent[] {
+/**
+ * The agents this app's own folder shows signs of, or Claude Code when it
+ * shows none, so there is always somewhere to write the instructions.
+ */
+function detectProjectAgents(root: string): Agent[] {
   const found: Agent[] = [];
   if (existsSync(path.join(root, ".claude")) || existsSync(path.join(root, "CLAUDE.md")) || existsSync(path.join(root, ".mcp.json"))) found.push("claude");
   if (existsSync(path.join(root, ".codex"))) found.push("codex");
   if (existsSync(path.join(root, ".vscode"))) found.push("vscode");
   if (existsSync(path.join(root, ".cursor"))) found.push("cursor");
-  const desktop = claudeDesktopConfig();
-  if (desktop && existsSync(path.dirname(desktop.file))) found.push("claude-desktop");
   return found.length ? found : ["claude"];
+}
+
+/** Whether Claude Desktop is installed for this user. Its settings are user-wide, not the app's. */
+function hasClaudeDesktop(): boolean {
+  const desktop = claudeDesktopConfig();
+  return Boolean(desktop && existsSync(path.dirname(desktop.file)));
 }
 
 function eslintConfig(root: string): string | undefined {
@@ -207,16 +215,19 @@ export async function init(argv: string[]) {
 
   // 3. Agents. Without the MCP server there is nothing to register, so it
   // only works out which instruction files to write, without asking.
+  // Claude Desktop's settings belong to the user, not the app: they are only
+  // changed when someone picks it in the list or names it in --agents, never
+  // by --yes or a run without a terminal (an agent or CI job).
   let agents: Agent[];
   if (typeof values.agents === "string") {
     agents = values.agents.split(",").map((a) => a.trim()).filter((a): a is Agent => a in AGENTS);
   } else if (auto || !mcp) {
-    agents = detectAgents(root);
+    agents = detectProjectAgents(root);
   } else {
     const picked = await p.multiselect({
       message: "Which coding agents should know about @squonkstack/ui?",
       options: (Object.keys(AGENTS) as Agent[]).map((value) => ({ value, label: AGENTS[value].label, hint: AGENTS[value].hint || undefined })),
-      initialValues: detectAgents(root),
+      initialValues: [...detectProjectAgents(root), ...(hasClaudeDesktop() ? (["claude-desktop"] as const) : [])],
       required: false,
     });
     if (p.isCancel(picked)) {

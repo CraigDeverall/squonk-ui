@@ -62,6 +62,38 @@ describe("init", () => {
     expect(read(path.join("..", "home", ".npmrc"))).toBe(old);
   });
 
+  describe("on a Mac with Claude Desktop installed", () => {
+    const desktopDir = () => path.join(scratch, "home", "Library", "Application Support", "Claude");
+    const desktopConfig = () => path.join(desktopDir(), "claude_desktop_config.json");
+
+    beforeEach(() => {
+      vi.spyOn(process, "platform", "get").mockReturnValue("darwin");
+      mkdirSync(desktopDir(), { recursive: true });
+      // An installed server, so nothing but the agent choice stops a Desktop write.
+      const cli = path.join(app, "node_modules", "@squonkstack", "ui-mcp", "dist", "cli.js");
+      mkdirSync(path.dirname(cli), { recursive: true });
+      writeFileSync(cli, "");
+    });
+
+    it("with --no-mcp, still writes the instructions for Claude Code", async () => {
+      await init(["--yes", "--no-install", "--no-mcp"]);
+      expect(read("AGENTS.md")).toContain("@squonkstack/ui/catalog.json");
+      expect(read("CLAUDE.md")).toBe("@AGENTS.md\n");
+      expect(existsSync(desktopConfig())).toBe(false);
+    });
+
+    it("with --yes, leaves Claude Desktop's user-wide settings alone", async () => {
+      await init(["--yes", "--no-install"]);
+      expect(JSON.parse(read(".mcp.json")).mcpServers["squonk-ui"]).toBeDefined();
+      expect(existsSync(desktopConfig())).toBe(false);
+    });
+
+    it("sets up Claude Desktop when --agents names it", async () => {
+      await init(["--yes", "--no-install", "--agents", "claude-desktop"]);
+      expect(JSON.parse(readFileSync(desktopConfig(), "utf8")).mcpServers["squonk-ui"]).toBeDefined();
+    });
+  });
+
   it("with --no-mcp, keeps the MCP wording when the server is already installed", async () => {
     writeFileSync(path.join(app, "package.json"), JSON.stringify({ name: "society-app", devDependencies: { "@squonkstack/ui-mcp": "^3.1.0" } }));
     await init(["--yes", "--no-install", "--no-mcp", "--agents", "claude"]);
