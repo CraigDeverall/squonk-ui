@@ -216,12 +216,23 @@
   .group[data-slot="wayfinder"] { grid-area: 4 / 2 / 5 / 6; margin-block-start: -6cqi; }
 }
 
-/* Narrow: a short, flat stack of the main cards. */
+/* Narrow (a phone): a small fan of the three main cards, drawn at about
+   three fifths of their size and overlapping, so the hero stays a glance
+   rather than three full-size cards stacked down the page. Zoom, not a
+   transform, so each card lays out at its full width and only its drawing
+   shrinks. */
 @container (max-width: 419px) {
-  .stage { perspective: none; padding-block: 0; }
-  .plane { grid-template-columns: minmax(0, 1fr); gap: 16px; transform: none; }
-  .group[data-slot] { grid-area: auto; margin: 0; transform: none; }
+  .stage { padding-block: 8px; }
+  .plane {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    transform: rotateX(6deg) rotateY(-8deg) rotateZ(2deg);
+  }
   .group[data-optional] { display: none; }
+  .group[data-slot] { --burst: 0, 0; margin: 0; }
+  .group[data-slot="aurora"]   { grid-area: 1 / 1 / 2 / 9; }
+  .group[data-slot="tidepool"] { grid-area: 2 / 5 / 3 / 13; margin-block-start: -22cqi; }
+  .group[data-slot="monolith"] { grid-area: 3 / 2 / 4 / 10; margin-block-start: -10cqi; }
+  .flight { zoom: 0.6; }
   .flight::before { filter: blur(24px); transform: translate(12px, 20px); }
 }
 
