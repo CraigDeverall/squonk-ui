@@ -9,6 +9,9 @@
   font-family: var(--squonk-roles-type-font);
   min-height: 100vh;
   box-sizing: border-box;
+  /* Each specimen bleeds by its own theme's gutter, which can be wider than
+     this page's: clip that, rather than let a phone scroll sideways. */
+  overflow-x: clip;
 }
 
 .intro {
@@ -108,6 +111,8 @@
 
 .bindingList {
   display: grid;
+  /* A column that can shrink, so long token names wrap instead of widening the page. */
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--squonk-spacing-xs);
   margin: var(--squonk-spacing-md) 0 0;
 }
@@ -123,4 +128,4 @@
   gap: var(--squonk-spacing-xs);
 }
 
-.binding dd { margin: 0; }
+.binding dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
