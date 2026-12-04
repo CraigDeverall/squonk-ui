@@ -3,6 +3,7 @@ import { HideSbBar } from "../documentation-imports/index.ts";
 import { ResizableCanvas } from "../utils/resizable-canvas.tsx";
 import * as Examples from "./forms.stories.tsx";
 import code from "./examples/server-errors.tsx?raw";
+import { asPackageImports } from "./package-imports.ts";
 
 <Meta title="Patterns/Forms/Server errors" />
 
@@ -24,4 +25,4 @@ The submit button is busy while the check runs, and a failed submit moves focus
 to the summary as usual. Map your API's error codes to messages people can act
 on; don't show the raw error.
 
-<Source code={code} language="tsx" />
+<Source code={asPackageImports(code)} language="tsx" />

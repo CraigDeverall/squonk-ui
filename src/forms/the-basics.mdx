@@ -3,6 +3,7 @@ import { HideSbBar } from "../documentation-imports/index.ts";
 import { ResizableCanvas } from "../utils/resizable-canvas.tsx";
 import * as Examples from "./forms.stories.tsx";
 import code from "./examples/contact-details.tsx?raw";
+import { asPackageImports } from "./package-imports.ts";
 
 <Meta title="Patterns/Forms/The basics" />
 
@@ -14,6 +15,10 @@ import code from "./examples/contact-details.tsx?raw";
 
 A form is a schema, a `useAppForm` call, and the fields inside `form.AppForm`:
 
+Schemas use [Zod](https://zod.dev/), which your app installs (`npm install zod`).
+`useAppForm` is a hook, so in the Next.js App Router the form goes in a
+`"use client"` file.
+
 1. **Describe the rules** with a Zod schema. Each rule carries the message people see.
 2. **Create the form** with `useAppForm`: the starting values, the schema as the
    `onChange` validator, and what to do on submit.
@@ -22,7 +27,7 @@ A form is a schema, a `useAppForm` call, and the fields inside `form.AppForm`:
    take the same props as the components they wrap, minus value, change and error.
 4. **Add `form.ErrorSummary` and `form.SubmitButton`** inside `form.Form`.
 
-<Source code={code} language="tsx" />
+<Source code={asPackageImports(code)} language="tsx" />
 
 ## Bound fields
 

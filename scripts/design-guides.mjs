@@ -150,7 +150,9 @@ async function render(file, root, links) {
     }
     if (name === 'Source') {
       const code = node.attributes.find((a) => a.name === 'code')?.value;
-      const ref = imports.get(typeof code === 'object' ? code.value.trim() : '');
+      // `code={name}`, or `code={asPackageImports(name)}` as the Forms pages show it.
+      const expression = typeof code === 'object' ? code.value.trim() : '';
+      const ref = imports.get(expression.match(/^(?:asPackageImports\(\s*)?(\w+)\s*\)?$/)?.[1] ?? '');
       if (!ref?.raw) return undefined;
       return fence(rewriteImports(await readFile(ref.path, 'utf8')), attr(node, 'language') ?? 'tsx');
     }
