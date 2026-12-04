@@ -4,6 +4,17 @@
 open-source projects below. Runtime dependencies are listed in
 `package.json`; their licences ship with them in `node_modules`.
 
+## Fonts
+
+`@squonkstack/ui/fonts.css` loads two typefaces from their Fontsource
+packages, which are runtime dependencies. The font files and their licences
+ship in those packages; nothing is copied into this repository.
+
+| Typeface | Package | Copyright | Licence |
+| --- | --- | --- | --- |
+| Inter (text) | `@fontsource-variable/inter` | Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter) | SIL Open Font License 1.1 |
+| Space Grotesk (headings) | `@fontsource-variable/space-grotesk` | Copyright 2020 The Space Grotesk Project Authors (https://github.com/floriankarsten/space-grotesk) | SIL Open Font License 1.1 |
+
 ## Styles adapted from Ark UI
 
 The following rules were adapted from Ark UI's example CSS modules and

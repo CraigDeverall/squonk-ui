@@ -3,6 +3,7 @@ import { HideSbBar } from "../documentation-imports/index.ts";
 import { ResizableCanvas } from "../utils/resizable-canvas.tsx";
 import * as Examples from "./forms.stories.tsx";
 import code from "./examples/planned-gift-field.tsx?raw";
+import { asPackageImports } from "./package-imports.ts";
 
 <Meta title="Patterns/Forms/Custom fields" />
 
@@ -27,7 +28,7 @@ and bind it with `useFieldContext`, inside `form.AppField`:
 - **The theme brings the look.** Style with the `--squonk-*` tokens, using the same
   control height, border, radius and focus ring as the other fields.
 
-<Source code={code} language="tsx" />
+<Source code={asPackageImports(code)} language="tsx" />
 
 If you need the field in more than one product, it belongs in the library: ask
 for it rather than copying it between apps. To add your own field to `form.AppField`

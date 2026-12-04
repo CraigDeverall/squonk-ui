@@ -112,7 +112,7 @@ const DemoCard: React.FC<{
 
 const RegisterRow: React.FC = () => (
   <Block padding="md" background="subtle" radius="md">
-    <Grid columns={3} gap="md">
+    <Grid columns={{ mobile: 1, tablet: 3 }} gap="md">
       <ThemeStyleBlock register="compact">
         <DemoCard
           title="Compact"
@@ -140,7 +140,7 @@ const RegisterRow: React.FC = () => (
 
 const InverseRow: React.FC = () => (
   <Block padding="md" background="subtle" radius="md">
-    <Grid columns={2} gap="md">
+    <Grid columns={{ mobile: 1, tablet: 2 }} gap="md">
       <DemoCard
         title="Inherited"
         caption="Same mode as the page above."
@@ -160,7 +160,7 @@ const InverseRow: React.FC = () => (
 
 const CompositionRow: React.FC = () => (
   <Block padding="md" background="subtle" radius="md">
-    <Grid columns={3} gap="md">
+    <Grid columns={{ mobile: 1, tablet: 3 }} gap="md">
       <ThemeStyleBlock register="compact" invertMode>
         <DemoCard
           title="Compact + Inverse"

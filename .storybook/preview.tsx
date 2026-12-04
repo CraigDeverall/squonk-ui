@@ -157,6 +157,16 @@ style.innerHTML = `
     background: transparent !important;
   }
 
+  /* The props table can be wider than the docs column (its type and control
+     columns don't wrap), and it pushed the whole page sideways on phones and
+     tablets. Scroll it inside its own wrapper instead; positioned, so the
+     absolutely positioned parts of its controls are clipped there too. */
+  .sbdocs div:has(> table.docblock-argstable) {
+    position: relative;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
   /* ============================================================
      Prose
      ============================================================ */

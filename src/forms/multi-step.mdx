@@ -3,6 +3,7 @@ import { HideSbBar } from "../documentation-imports/index.ts";
 import { ResizableCanvas } from "../utils/resizable-canvas.tsx";
 import * as Examples from "./forms.stories.tsx";
 import code from "./examples/membership-application-steps.tsx?raw";
+import { asPackageImports } from "./package-imports.ts";
 
 <Meta title="Patterns/Forms/Multi-step forms" />
 
@@ -37,4 +38,4 @@ Save long forms as people go, or warn before they leave with unsaved answers.
 The [Join the Society](?path=/story/examples-join-the-society--registration)
 example is a long single-page form with sections and a review drawer.
 
-<Source code={code} language="tsx" />
+<Source code={asPackageImports(code)} language="tsx" />

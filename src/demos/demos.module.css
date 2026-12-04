@@ -60,6 +60,7 @@
 
 .twoColumn {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--squonk-spacing-lg);
   align-items: start;
 }
@@ -74,6 +75,9 @@
 .signInPage {
   min-height: 100vh;
   display: grid;
+  /* One column that can shrink: an implicit auto track grew to the widest
+     content (the display heading, the tabs) and pushed a phone sideways. */
+  grid-template-columns: minmax(0, 1fr);
   background-color: var(--squonk-colors-background-surface);
   font-family: var(--squonk-typography-fonts-base);
 }
@@ -112,6 +116,7 @@
 
 .signInMain {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   place-items: center;
   padding: var(--squonk-spacing-xl) var(--squonk-spacing-md);
 }
@@ -119,6 +124,7 @@
 /* A form column: sign-in fields read best at this measure. */
 .signInColumn {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--squonk-spacing-lg);
   width: min(480px, 100%);
 }

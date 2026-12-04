@@ -4,6 +4,7 @@ import { ResizableCanvas } from "../utils/resizable-canvas.tsx";
 import * as Examples from "./forms.stories.tsx";
 import conditional from "./examples/watch-leader-details.tsx?raw";
 import repeating from "./examples/household-members.tsx?raw";
+import { asPackageImports } from "./package-imports.ts";
 
 <Meta title="Patterns/Forms/Conditional and repeating fields" />
 
@@ -22,7 +23,7 @@ in the reading and tab order.
 
 <ResizableCanvas of={Examples.ConditionalQuestions} defaultHeight={560} />
 
-<Source code={conditional} language="tsx" />
+<Source code={asPackageImports(conditional)} language="tsx" />
 
 ## Lists people add to
 
@@ -37,4 +38,4 @@ summary links work like any other field.
 
 <ResizableCanvas of={Examples.RepeatingGroup} defaultHeight={620} />
 
-<Source code={repeating} language="tsx" />
+<Source code={asPackageImports(repeating)} language="tsx" />

@@ -27,7 +27,7 @@ It asks before each step, and running it again changes nothing:
    | Codex | `.codex/config.toml` (Codex reads it in trusted projects) |
    | VS Code (Copilot) | `.vscode/mcp.json` |
    | Cursor | `.cursor/mcp.json` |
-   | Claude Desktop (chat) | `claude_desktop_config.json` in your user settings, including the Microsoft Store build's. The entry runs the app's installed copy with absolute paths and `--root`, through `wsl.exe` when you run `init` in WSL, so it starts without a registry token. Claude Desktop runs one `squonk-ui` server at a time; `init` asks before switching it to another app. |
+   | Claude Desktop (chat) | `claude_desktop_config.json` in your user settings, including the Microsoft Store build's. The entry runs the app's installed copy with absolute paths and `--root`, through `wsl.exe` when you run `init` in WSL, so it starts without a registry token. Claude Desktop runs one `squonk-ui` server at a time; `init` asks before switching it to another app. These settings are user-wide, so `init` changes them only when you pick Claude Desktop or pass `--agents claude-desktop`, never under `--yes` or without a terminal. |
 
 4. Adds a marked `@squonkstack/ui` section to `AGENTS.md`, which points agents at the installed skill and the server's tools. For Claude Code it also imports that file into `CLAUDE.md`, and can link the skill into `.claude/skills`.
 5. Shows the ESLint and app-root snippets. It doesn't edit your code.

@@ -33,6 +33,9 @@ changes nothing:
    the same version.
 3. With the MCP server, connects your coding agents (Claude Code, Codex, VS Code
    with Copilot, Cursor, and Claude Desktop for stories in the chat) to it.
+   Everything it writes is in your app's folder, except Claude Desktop's
+   user-wide settings, which it changes only when you pick Claude Desktop or
+   pass `--agents claude-desktop`.
 4. Adds a short `@squonkstack/ui` section to `AGENTS.md` (and `CLAUDE.md` for Claude
    Code) so your agent reads the library's guidance before writing UI.
 
@@ -72,12 +75,17 @@ export function Root({ children }: { children: React.ReactNode }) {
 - `mode="dark"` makes the whole app dark. To change the look, see
   [Theme](?path=/docs/foundations-theme--docs).
 
-The styles are static CSS, so server rendering needs no extra setup.
+The styles are static CSS, so server rendering needs no extra setup. Pages
+and layouts can stay Server Components; forms (`useAppForm`) and table columns
+with a `render` function go in a `"use client"` file of your own, because they
+use hooks or pass functions.
 
 ## 3. Add the lint rules
 
 They warn when code rebuilds a control the library has, imports from its
-internals or hard-codes a colour. They catch the mistakes agents make most:
+internals or hard-codes a colour. They catch the mistakes agents make most.
+They need ESLint 9 or later with a flat config; if your app template ships a
+different linter, install ESLint first.
 
 ```js
 // eslint.config.js
@@ -115,6 +123,10 @@ export function CreateWorkspace() {
 Here it is, live:
 
 <FirstScreen />
+
+Forms validate with a [Zod](https://zod.dev/) schema; install it when you
+build your first one (`npm install zod`), then follow
+[Forms: the basics](?path=/docs/patterns-forms-the-basics--docs).
 
 Or ask your agent: *"Build a sign-in form with @squonkstack/ui."* It will look up
 the components, write the screen and check it in your running app. Ask it to

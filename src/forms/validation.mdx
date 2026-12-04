@@ -4,6 +4,7 @@ import { ResizableCanvas } from "../utils/resizable-canvas.tsx";
 import * as Examples from "./forms.stories.tsx";
 import crossField from "./examples/bank-account.tsx?raw";
 import asyncCheck from "./examples/member-lookup.tsx?raw";
+import { asPackageImports } from "./package-imports.ts";
 
 <Meta title="Patterns/Forms/Validation" />
 
@@ -23,7 +24,7 @@ after resubmitting. With it, every problem shows at once.
 
 <ResizableCanvas of={Examples.CrossFieldRules} defaultHeight={720} />
 
-<Source code={crossField} language="tsx" />
+<Source code={asPackageImports(crossField)} language="tsx" />
 
 ## Checks against the server
 
@@ -37,7 +38,7 @@ free? Put the check on the field with `onChangeAsync`:
 
 <ResizableCanvas of={Examples.AsyncCheck} defaultHeight={360} />
 
-<Source code={asyncCheck} language="tsx" />
+<Source code={asPackageImports(asyncCheck)} language="tsx" />
 
 ## Choosing where a rule goes
 
