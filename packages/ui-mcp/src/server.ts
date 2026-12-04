@@ -1,9 +1,9 @@
 // The MCP server: component lookup from the installed catalog, the design
 // guides, and the library's own stories shown with live controls.
 import { registerAppResource, registerAppTool, RESOURCE_MIME_TYPE } from "@modelcontextprotocol/ext-apps/server";
-import { McpServer, ResourceTemplate } from "@modelcontextprotocol/sdk/server/mcp.js";
-import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
-import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
+import { McpServer, ResourceTemplate } from "@modelcontextprotocol/server";
+import { serveStdio } from "@modelcontextprotocol/server/stdio";
+import type { CallToolResult } from "@modelcontextprotocol/server";
 import { readFileSync } from "node:fs";
 import { z } from "zod";
 import { findComponents, getComponent, loadCatalog, summarise, type Catalog, type CatalogEntry } from "./catalog.ts";
@@ -370,9 +370,16 @@ Returns a local URL to the same page for hosts that can't show it inline. Set sc
 }
 
 export async function serve(root: string) {
-  const { server, close } = createServer(root);
-  await server.connect(new StdioServerTransport());
-  const stop = () => void close().finally(() => process.exit(0));
+  // serveStdio answers today's agents (which open with `initialize`) and
+  // ones on the newer protocol alike. Stdio is one connection, so the
+  // factory runs once; keep that server's previews and screenshots to close.
+  let closeServer: (() => Promise<void>) | undefined;
+  const connection = serveStdio(() => {
+    const { server, close } = createServer(root);
+    closeServer = close;
+    return server;
+  });
+  const stop = () => void Promise.allSettled([closeServer?.(), connection.close()]).finally(() => process.exit(0));
   process.stdin.on("close", stop);
   process.on("SIGINT", stop);
   process.on("SIGTERM", stop);

@@ -2,8 +2,8 @@
 // configs name, the way the agent will, and reports the ones that don't answer.
 // An agent only says "Connection closed" when its server can't start, so this
 // finds a missing Node, token or path before a session does.
-import { Client } from "@modelcontextprotocol/sdk/client/index.js";
-import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
+import { Client } from "@modelcontextprotocol/client";
+import { StdioClientTransport } from "@modelcontextprotocol/client/stdio";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { parseArgs } from "node:util";

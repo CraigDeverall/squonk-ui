@@ -1,5 +1,5 @@
-import { Client } from "@modelcontextprotocol/sdk/client/index.js";
-import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
+import { Client } from "@modelcontextprotocol/client";
+import { StdioClientTransport } from "@modelcontextprotocol/client/stdio";
 // Drives the built server like an agent would: lookups, story listing, an
 // unknown story, and two stories with screenshots. Usage: node test/e2e.mjs [app root] [png path]
 import { writeFileSync } from "node:fs";
