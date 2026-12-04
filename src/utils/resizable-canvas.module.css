@@ -64,6 +64,16 @@
   width: 100%;
 }
 
+/* On a phone, a demo composed wider than the screen (a row of buttons, a
+   sidebar layout) scrolls inside the canvas instead of widening the page.
+   The stage's own overflow is the recipe bar's choice, set inline, so this
+   sits on the wrapper around it. */
+@media (max-width: 599.98px) {
+  .wrapper {
+    overflow-x: auto;
+  }
+}
+
 /* Frame */
 .frame {
   position: relative;
@@ -243,6 +253,7 @@
   min-width: 0;
   z-index: 0;
 }
+
 
 /*
  * The actual rendered component sits 4 wrappers deep inside <Story>:

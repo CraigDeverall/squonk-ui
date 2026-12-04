@@ -33,18 +33,42 @@ const ChevronRight = (
   </svg>
 );
 
+/**
+ * Storybook's own mobile breakpoint: below it the manager switches to the
+ * bottom-bar layout. The dock is a desktop tool, and even collapsed it took
+ * a tenth of a phone's width, so it stays out of the way there.
+ */
+const DESKTOP_QUERY = "(min-width: 600px)";
+
+function useIsDesktop(): boolean {
+  const [isDesktop, setIsDesktop] = useState(() => window.matchMedia(DESKTOP_QUERY).matches);
+  useEffect(() => {
+    const query = window.matchMedia(DESKTOP_QUERY);
+    const onChange = () => setIsDesktop(query.matches);
+    query.addEventListener("change", onChange);
+    return () => query.removeEventListener("change", onChange);
+  }, []);
+  return isDesktop;
+}
+
 const ThemeDock: React.FC = () => {
   const [expanded, setExpanded] = useState<boolean>(() => loadExpanded());
+  const isDesktop = useIsDesktop();
 
   useEffect(() => {
     saveExpanded(expanded);
+  }, [expanded]);
+
+  useEffect(() => {
     // Keep Storybook's main content out from under the dock. We push the
     // manager body's right padding so the canvas/sidebar shrink rather
     // than being overlapped.
-    document.body.style.paddingRight = `${
-      expanded ? EXPANDED_WIDTH : COLLAPSED_WIDTH
-    }px`;
-  }, [expanded]);
+    document.body.style.paddingRight = isDesktop
+      ? `${expanded ? EXPANDED_WIDTH : COLLAPSED_WIDTH}px`
+      : "0px";
+  }, [expanded, isDesktop]);
+
+  if (!isDesktop) return null;
 
   return (
     <aside
