@@ -954,7 +954,7 @@
       "storySource": "src/components/layout/card/card.stories.tsx",
       "hashes": {
         "source": "620c3663c2d7813ec50836c3ed808fcbe9d8fdf33819b796ee7bbf2177f0f6b7",
-        "documentation": "258b5b8277b97900bbfc26b662c188818fb61bda84182ee1ddba127d98661978",
+        "documentation": "26dccb7ea6cf28cdcd8cc371edf31cd9cc04604136ceb6710dab2433eacf5ea1",
         "stories": "ec2265ebe4f942a5fd8ed8c4432ab908fb685ca96501a6a191ed58de0810e768"
       },
       "docsUrl": "?path=/docs/layout-card--docs",
@@ -6341,7 +6341,7 @@
       "storySource": "src/components/functional/table/table.stories.tsx",
       "hashes": {
         "source": "b9a315672fe396a03e3e9c51e3e9acb94619975555a6b8c88570f2682b4d71f5",
-        "documentation": "3210c0adbbfa35ba3a439b0d49f596d9f9ec9279839b8fae88637c8568ec10d3",
+        "documentation": "23d3d71b7d3d3c3c49ed92fbe1e200a82382066ada2a719ed0c66c62e0573a8b",
         "stories": "3ce75114fcb35160591e956d38adaf53e547590def5d4df62ff59898d3544c3a"
       },
       "docsUrl": "?path=/docs/functional-table--docs",
@@ -6387,7 +6387,7 @@
         "Selection and the interactive grid",
         "Accessibility",
         "Pitfalls",
-        "Migration: typed columns and stable rows",
+        "Typed columns and stable rows",
         "Reading and responsive contract",
         "UX guidance"
       ],

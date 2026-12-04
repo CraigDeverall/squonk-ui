@@ -113,11 +113,13 @@ same keyboard model without selection, for tables whose cells hold controls.
 - Provide `rowKey` whenever rows can reorder — the index fallback breaks
   React reconciliation for dynamic data.
 
-## Migration: typed columns and stable rows
+## Typed columns and stable rows
 
-Automatic columns now require an actual scalar field of the row type. Strings, numbers, bigints, booleans, null and undefined can render directly. Date, object, array and derived columns require `render`; for example, `{ key: "created", header: "Created", render: row => row.created.toLocaleDateString() }`. Use `satisfies TableColumn<MyRow>[]` when defining a reusable column array so keys keep their precise types. Unknown keys without a renderer are rejected instead of silently rendering blank cells.
+A column without `render` must name a scalar field of the row type: strings, numbers, bigints, booleans, null and undefined render directly. Dates, objects, arrays and derived values need `render`; for example, `{ key: "created", header: "Created", render: row => row.created.toLocaleDateString() }`. Unknown keys without a renderer are a type error, rather than a blank column. Define a reusable column array with `satisfies TableColumn<MyRow>[]` so its keys keep their precise types, and to extend the column type, intersect it with `TableColumn<Row>`.
 
-`rowKey="id"` now reads a stable string, number or bigint field directly. The existing callback form still works, including numeric return values. The index fallback remains for static, presentational rows; provide a stable key whenever records can move, be inserted/removed, or contain controls with local state. This stricter column type replaces the earlier interface; consumers extending it should compose an intersection with `TableColumn<Row>` instead.
+`rowKey="id"` reads a stable string, number or bigint field; a callback returning one works too. Without `rowKey`, rows are keyed by index, which suits static, presentational rows only: give a stable key whenever records can move, be added or removed, or hold controls with their own state.
+
+A column with `render` passes a function, so in the Next.js App Router define those columns in a `"use client"` file.
 
 
 ## Reading and responsive contract

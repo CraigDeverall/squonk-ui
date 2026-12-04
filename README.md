@@ -55,7 +55,10 @@ It asks before each step, then:
 - adds a short `@squonkstack/ui` section to `AGENTS.md` that points agents at
   the skill shipped in the package
 
-Pass `--yes` to accept every default, or `--help` for the other options.
+Pass `--yes` to accept every default, or `--help` for the other options. It
+only changes files in your app's folder. Claude Desktop's settings are
+user-wide, so it sets that up only when you tick it in the list or pass
+`--agents claude-desktop`, never under `--yes`.
 
 Then import the styles once at your app root and wrap the app in the theme
 provider:
@@ -91,9 +94,10 @@ every `--squonk-*` theme variable; without it, components render unstyled.
 import "@squonkstack/ui/styles.css";
 ```
 
-**Font.** The theme uses Inter, shipped with the package as self-hosted
-variable font files (SIL Open Font License 1.1). Without it, text falls back
-to Helvetica Neue or Arial.
+**Fonts.** The theme uses Inter for text and Space Grotesk for display
+headings, shipped as self-hosted variable fonts (SIL Open Font License 1.1),
+so there is no font CDN. Without `fonts.css`, text falls back to Helvetica
+Neue or Arial.
 
 ```ts
 import "@squonkstack/ui/fonts.css";
@@ -111,13 +115,30 @@ import { Button } from "@squonkstack/ui/button";
 import { Card } from "@squonkstack/ui/card";
 ```
 
+**Forms** are built on TanStack Form and validate with a
+[Zod](https://zod.dev/) schema, which your app installs:
+
+```sh
+npm install zod
+```
+
 **Server rendering.** Import `styles.css` like any stylesheet; there is no
-style collection step. Interactive and provider entry points keep their
-`"use client"` directive, so pages and layouts can stay Server Components.
+style collection step. Entry points keep their `"use client"` directive, so
+pages and layouts can stay Server Components and render library components
+directly. Two things need a `"use client"` file of your own, because they pass
+functions or use hooks: forms (`useAppForm`), and table columns with a
+`render` function.
+
+**Size.** `styles.css` is one stylesheet for every component, about 230 kB
+(29 kB gzipped). JavaScript is tree-shaken: an app pays for the components it
+imports and their dependencies: the charts bring in Recharts, and the network
+graph d3-force.
 
 **Lint rules.** `@squonkstack/ui/eslint` warns when code rebuilds a control
-the library already has, imports from internals or hard-codes a colour. Add
-`...squonkUi.configs.recommended` to `eslint.config.js`.
+the library already has, imports from internals or hard-codes a colour. It
+needs ESLint 9 or later with a flat config (`eslint.config.js`); some app
+templates now ship a different linter, so install ESLint first if yours has
+none. Then add `...squonkUi.configs.recommended` to `eslint.config.js`.
 
 ## For coding agents
 
