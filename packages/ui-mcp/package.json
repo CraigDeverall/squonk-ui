@@ -35,8 +35,10 @@
   },
   "dependencies": {
     "@clack/prompts": "^1.8.1",
-    "@modelcontextprotocol/ext-apps": "^1.7.5",
-    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@modelcontextprotocol/client": "^2.4.0",
+    "@modelcontextprotocol/core": "^2.4.0",
+    "@modelcontextprotocol/ext-apps": "^2.0.4",
+    "@modelcontextprotocol/server": "^2.4.0",
     "esbuild": "^0.28.2",
     "zod": "^4.2.0"
   },
