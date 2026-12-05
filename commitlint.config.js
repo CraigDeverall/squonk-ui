@@ -1,8 +1,9 @@
 export default {
   extends: ["@commitlint/config-conventional"],
-  // Dependabot always capitalises "Bump" in its subjects and cannot be
-  // configured otherwise; its other conventions match ours.
-  ignores: [(message) => /^chore\(deps(-dev)?\): Bump /.test(message)],
+  // Dependabot's subjects can't be configured: "Bump" or "bump", and a
+  // grouped update's header runs past our 72 characters. Its other
+  // conventions match ours.
+  ignores: [(message) => /^chore\(deps(-dev)?\): bump /i.test(message)],
   rules: {
     "scope-enum": [
       1,
